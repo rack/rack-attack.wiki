@@ -48,10 +48,6 @@ module Rack::Attack
     end
   end
   
-  ### Block Pen-Testers ###
-  
-  #TODO: blacklist /etc/passwd requests
-  
   ### Custom Throttle Response ###
   
   # By default, Rack::Attack returns an HTTP 429 by default for throttled
