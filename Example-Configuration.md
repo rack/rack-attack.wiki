@@ -2,7 +2,18 @@ If you just go ahead and copy this to `/config/initializers/rack-attack.rb`, the
 
 ```ruby
 module Rack::Attack
+
+  ### Configure Cache ###
   
+  # If you don't want to use Rails.cache (Rack::Attack's default), then
+  # configure it here.
+  #
+  # Note: The store is only used for throttling (not blacklisting and
+  # whitelisting). It must implement .increment and .write like
+  # ActiveSupport::Cache::Store
+  
+  # Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new 
+
   ### Throttle Spammy Clients ###
   
   # If any single client IP is making tons of requests, then they're probably
