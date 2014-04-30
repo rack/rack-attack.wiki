@@ -1,7 +1,7 @@
 If you just go ahead and copy this to `/config/initializers/rack-attack.rb`, then you'll be safe from 95% of bad requests. This won't stop sophisticated hackers, but at least you can sleep more soundly knowing that your application isn't going to be accidentally taken down by a misconfigured web scraper in the middle of the night.
 
 ```ruby
-module Rack::Attack
+class Rack::Attack
 
   ### Configure Cache ###
   
