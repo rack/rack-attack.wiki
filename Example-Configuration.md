@@ -1,5 +1,7 @@
 If you just go ahead and copy this to `/config/initializers/rack-attack.rb`, then you'll be safe from 95% of bad requests. This won't stop sophisticated hackers, but at least you can sleep more soundly knowing that your application isn't going to be accidentally taken down by a misconfigured web scraper in the middle of the night.
 
+There might be an issue with this configuration file. If you run into module/class errors, check this issue for a workaround: https://github.com/kickstarter/rack-attack/issues/62
+
 ```ruby
 class Rack::Attack
 
