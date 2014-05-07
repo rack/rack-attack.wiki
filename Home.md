@@ -1,1 +1,3 @@
-Welcome to the rack-attack wiki!
+Welcome to the rack-attack wiki! You're probably looking for how to get started...
+
+Check out the [README](/kickstarter/rack-attack/blob/master/README.md) and [Example Configuration](/kickstarter/rack-attack/wiki/Example-Configuration)
