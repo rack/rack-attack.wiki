@@ -16,9 +16,9 @@ class Rack::Attack
 
   ### Throttle Spammy Clients ###
 
-  # If any single client IP is making tons of requests, then they're probably
-  # malicious or a poorly-configured scraper. Either way, they don't deserve
-  # to hog all of the app server's CPU. Cut them off!
+  # If any single client IP is making tons of requests, then they're
+  # probably malicious or a poorly-configured scraper. Either way, they
+  # don't deserve to hog all of the app server's CPU. Cut them off!
 
   # Throttle all requests by IP (60rpm)
   #
@@ -29,9 +29,9 @@ class Rack::Attack
 
   ### Prevent Brute-Force Login Attacks ###
 
-  # The most common brute-force login attack is a brute-force password attack
-  # where an attacker simply tries a large number of emails and passwords to
-  # see if any credentials match.
+  # The most common brute-force login attack is a brute-force password
+  # attack where an attacker simply tries a large number of emails and
+  # passwords to see if any credentials match.
   #
   # Another common method of attack is to use a swarm of computers with
   # different IPs to try brute-forcing a password for a specific account.
@@ -51,8 +51,8 @@ class Rack::Attack
   #
   # Note: This creates a problem where a malicious user could intentionally
   # throttle logins for another user and force their login requests to be
-  # denied, but that's not very common and shouldn't happen to you. (Knock on
-  # wood!)
+  # denied, but that's not very common and shouldn't happen to you. (Knock
+  # on wood!)
   throttle("logins/email", :limit => 5, :period => 20.seconds) do |req|
     if req.path == '/login' && req.post?
       # return the email if present, nil otherwise
