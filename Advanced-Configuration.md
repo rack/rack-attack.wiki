@@ -57,7 +57,7 @@ end
 
 You can configure blacklists to check values stored in `Rails.cache` to allow setting blacklists from inside your application. See [#111](https://github.com/kickstarter/rack-attack/issues/111) for more discussion.
 
-```
+```ruby
 Rack::Attack.blacklist('block <ip>') do |req|
   # if variable `block <ip>` exists in cache store, then we'll block the request
   Rails.cache.fetch("block #{req.ip}").present?
