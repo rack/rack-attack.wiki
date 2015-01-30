@@ -1,6 +1,6 @@
 If you're feeling ambitious or you have a very particular use-case for Rack::Attack, these advanced configurations may help.
 
-:warning: Much of this code is theoretical and untested (but we'd love to have any bugs fixed). Copy-paste at your own risk!
+:beetle::warning: Much of this code is untested. Copy-paste at your own risk!
 
 ### Exponential Backoff
 
