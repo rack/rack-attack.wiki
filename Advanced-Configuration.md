@@ -53,6 +53,14 @@ class Rack::Attack
 end
 ```
 
+### Reset Specific Throttles
+
+By doing a bunch of monkey-patching, you can add a helper for resetting specific throttles. The implementation is kind of long, so see [#113](https://github.com/kickstarter/rack-attack/issues/113) for more discussion.
+
+```ruby
+Rack::Attack.reset_throttle "logins/email", "user@example.com"
+```
+
 ### Blacklisting From Rails.cache
 
 You can configure blacklists to check values stored in `Rails.cache` to allow setting blacklists from inside your application. See [#111](https://github.com/kickstarter/rack-attack/issues/111) for more discussion.
