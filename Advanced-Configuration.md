@@ -31,12 +31,12 @@ class Rack::Attack::Request < ::Rack::Request
   end
 end
 
-Rack::Attack.whitelist("localhost") { |req| req.localhost? }
+Rack::Attack.safelist("localhost") { |req| req.localhost? }
 ```
 
-### Blacklisting From ENV Variables
+### Blocklisting From ENV Variables
 
-You can have `Rack::Attack` configure its blacklists from ENV variables to simplify maintenance. See [#110](https://github.com/kickstarter/rack-attack/issues/110) for more discussion.
+You can have `Rack::Attack` configure its blocklists from ENV variables to simplify maintenance. See [#110](https://github.com/kickstarter/rack-attack/issues/110) for more discussion.
 
 ```ruby
 class Rack::Attack
@@ -47,7 +47,7 @@ class Rack::Attack
 
   # Turn spammers array into a regexp
   spammer_regexp = Regexp.union(spammers) # /foo\.com|bar\.com/
-  blacklist("block referer spam") do |request|
+  blocklist("block referer spam") do |request|
     request.referer =~ spammer_regexp
   end
 end
@@ -61,12 +61,12 @@ By doing a bunch of monkey-patching, you can add a helper for resetting specific
 Rack::Attack.reset_throttle "logins/email", "user@example.com"
 ```
 
-### Blacklisting From Rails.cache
+### Blocklisting From Rails.cache
 
-You can configure blacklists to check values stored in `Rails.cache` to allow setting blacklists from inside your application. See [#111](https://github.com/kickstarter/rack-attack/issues/111) for more discussion.
+You can configure blocklists to check values stored in `Rails.cache` to allow setting blocklists from inside your application. See [#111](https://github.com/kickstarter/rack-attack/issues/111) for more discussion.
 
 ```ruby
-Rack::Attack.blacklist('block <ip>') do |req|
+Rack::Attack.blocklist('block <ip>') do |req|
   # if variable `block <ip>` exists in cache store, then we'll block the request
   Rails.cache.fetch("block #{req.ip}").present?
 end
@@ -79,7 +79,7 @@ An example implementation for blocking hackers who spam basic auth attempts. See
 ```ruby
 # After 5 requests with incorrect auth in 1 minute,
 # block all requests from that IP for 1 hour.
-Rack::Attack.blacklist('basic auth crackers') do |req|
+Rack::Attack.blocklist('basic auth crackers') do |req|
   Rack::Attack::Allow2Ban.filter(req.ip, :maxretry => 5, :findtime => 1.minute, :bantime => 1.hour) do
     # Return true if the authorization header not incorrect
     auth = Rack::Auth::Basic::Request.new(req.env)
