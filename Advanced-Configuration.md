@@ -66,9 +66,11 @@ Rack::Attack.reset_throttle "logins/email", "user@example.com"
 You can configure blocklists to check values stored in `Rails.cache` to allow setting blocklists from inside your application. See [#111](https://github.com/kickstarter/rack-attack/issues/111) for more discussion.
 
 ```ruby
-Rack::Attack.blocklist('block <ip>') do |req|
-  # if variable `block <ip>` exists in cache store, then we'll block the request
-  Rails.cache.fetch("block #{req.ip}").present?
+# Block attacks from IPs in cache
+# To add an IP: Rails.cache.write("block 1.2.3.4", true, expires_in: 2.days)
+# To remove an IP: Rails.cache.delete("block 1.2.3.4")
+Rack::Attack.blocklist("block IP") do |req|
+  Rails.cache.read("block #{req.ip}")
 end
 ```
 
